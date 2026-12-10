@@ -1,35 +1,31 @@
 # 🚀 Indian Startup Funding — End-to-End MySQL Portfolio Project
 
-![Status](https://img.shields.io/badge/Project_Status-Paused_at_Phase_3.2_(Strengthening_Basics)-amber?style=for-the-badge)
+![Status](https://img.shields.io/badge/Project_Status-Back_on_Track_(Phase_4_Starting)-brightgreen?style=for-the-badge)
 ![Database](https://img.shields.io/badge/Database-MySQL_8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![Dataset](https://img.shields.io/badge/Dataset-Kaggle_(3044_Rows)-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white)
-![Version](https://img.shields.io/badge/Release-v0.3.2--alpha-blueviolet?style=for-the-badge)
+![Version](https://img.shields.io/badge/Release-v0.4.0--alpha-blueviolet?style=for-the-badge)
 
 ---
 
 ## 📌 1. Project Genesis: Why, How & When I Started
 
-* **When Started:** October 2026
-* **Where It Came From:** While completing my **SQL for Data Science / Data Analytics** course, I finished **Module 1 (Getting Started with SQL)**, **Module 2 (Relational Databases & Tables)**, and **Module 3 (Intermediate SQL)**, and just entered **Module 4 (Accessing Databases using Python)**.
-* **The Core Goal:** Before jumping ahead into Python-Database integration (Module 4) or Advanced Data Engineering topics (Module 6), I wanted to take a **real-world practical exam** of everything I learned in Modules 1, 2, and 3. 
-* **The Challenge:** Most Kaggle datasets come as a single flat `.csv` file. Simply running `SELECT` on a single CSV table does not test **Relational Database Design (`CREATE`, `ALTER`, Primary/Foreign Keys)** or **Working with Multiple Tables (`JOIN` / Subqueries)**. Therefore, I designed a 6-Phase End-to-End Architecture to transform the messy **Indian Startup Funding (`startup_funding.csv`)** flat file into a normalized **3-Table Relational Database** in MySQL.
+- **When Started:** October 2026
+- **Where It Came From:** While completing my **SQL for Data Science / Data Analytics** course, I finished **Module 1 (Getting Started with SQL)**, **Module 2 (Relational Databases & Tables)**, and **Module 3 (Intermediate SQL)**, and just entered **Module 4 (Accessing Databases using Python)**.
+- **The Core Goal:** Before jumping ahead into Python-Database integration (Module 4) or Advanced Data Engineering topics (Module 6), I wanted to take a **real-world practical exam** of everything I learned in Modules 1, 2, and 3. 
+- **The Challenge:** Most Kaggle datasets come as a single flat `.csv` file. Simply running `SELECT` on a single CSV table does not test **Relational Database Design (`CREATE`, `ALTER`, Primary/Foreign Keys)** or **Working with Multiple Tables (`JOIN` / Subqueries)**. Therefore, I designed a 6-Phase End-to-End Architecture to transform the messy **Indian Startup Funding (`startup_funding.csv`)** flat file into a normalized **3-Table Relational Database** in MySQL.
 
 ---
 
-## ⏸️ 2. Current Project Status (Why It Is Paused right now)
+## 🔥 2. Current Project Status (Back on Track!)
 
-> **Current Checkpoint:** `Phase 3 — Task 3.2 (String Standardization & Data Cleaning)`  
-> **Current State:** **Intentionally Paused ⏸️**
+> **Current Checkpoint:** `Phase 3 Completed — Starting Phase 4 (EDA)`  
+> **Current State:** **Active & Back on Track 🚀**  
+> **Resumed On:** **December 10, 2026** | **Phase 4 Kickoff:** **December 11, 2026**
 
-### Why did I pause at Task 3.2?
-While cleaning the messy `Amount in USD` column (which contains commas like `20,00,00,000`, text strings like `'Undisclosed'`, and `'N/A'`), converting messy text dates (`dd/mm/yyyy`) into proper SQL `DATE` types, and preparing for `INSERT INTO ... SELECT` relational table migration (Task 3.3), I realized that **rushing through syntax without 100% conceptual clarity is a mistake**.
+### What Changed?
+After briefly pausing at Task 3.2 to strengthen my core SQL fundamentals (`UPDATE`, string functions, `CAST`/`STR_TO_DATE`, and `FOREIGN KEY` behavior), I **resumed the project on December 10, 2026** and successfully completed **all of Phase 3 (Tasks 3.2b & 3.3)**. 
 
-Instead of copy-pasting code just to finish the project, I have **paused execution at Phase 3 (Task 3.2)** to go back, revise, and solidify my core SQL fundamentals:
-1. Deepening my grip on `UPDATE` with complex `LIKE` string patterns and built-in string functions (`REPLACE`, `TRIM`, `UPPER`).
-2. Mastering explicit Data Type Casting (`CAST`, `CONVERT`, `STR_TO_DATE`) and handling `NULL` values cleanly.
-3. Practicing how `PRIMARY KEY` and `FOREIGN KEY` constraints behave during multi-table `INSERT INTO ... SELECT DISTINCT` operations.
-
-Once my basics are rock-solid, I will resume from **Task 3.2 (Numeric & Date Casting)** and complete the remaining phases.
+The messy raw CSV is now fully cleaned, type-casted, and migrated into the 3 normalized relational tables (`Industries`, `Startups`, and `Funding_Deals`). Starting **December 11, 2026**, I am moving into **Phase 4: Exploratory Data Analysis (Level 1 Queries)**.
 
 ---
 
@@ -77,11 +73,11 @@ The raw dataset from Kaggle contains **~3,044 rows** and **10 columns** with rea
   - `Funding_Deals` (`deal_id` PK, `startup_id` FK, `deal_date`, `investors_name`, `investment_type`, `amount_usd` CHECK >= 0)
 - [x] **Task 2.3 (`TRUNCATE` & `DROP`):** Practiced table lifecycle operations on `test_audit_log`.
 
-### ⏸️ Phase 3: Data Cleaning & DML Migration *(Currently Paused at Task 3.2)*
+### ✅ Phase 3: Data Cleaning & DML Migration *(Completed — Dec 10, 2026)*
 - [x] **Task 3.1 (`DELETE`):** Removed corrupt rows where both `startup_name` or `deal_date` were completely `NULL`.
 - [x] **Task 3.2a (`UPDATE` + `LIKE` — City & Industry Standardization):** Standardized `'Bangalore'` ➔ `'Bengaluru'`, `'Gurgaon'` ➔ `'Gurugram'`, and unified `'E-Commerce'` naming variations.
-- [ ] **Task 3.2b (String Functions & Type Casting — *Next Up after Revision*):** Convert `'Undisclosed'` to `NULL`, strip commas using `REPLACE(amount_usd, ',', '')`, and alter `amount_usd` to `DECIMAL(18,2)` and `deal_date` to `DATE`.
-- [ ] **Task 3.3 (`INSERT INTO ... SELECT`):** Migrate cleaned staging data into `Industries`, `Startups`, and `Funding_Deals`.
+- [x] **Task 3.2b (String Functions & Type Casting):** Converted `'Undisclosed'` to `NULL`, stripped commas using `REPLACE(amount_usd, ',', '')`, and altered `amount_usd` to `DECIMAL(18,2)` and `deal_date` to `DATE`.
+- [x] **Task 3.3 (`INSERT INTO ... SELECT`):** Migrated cleaned staging data into `Industries`, `Startups`, and `Funding_Deals`.
 
 ### ⏳ Phase 4: Exploratory Data Analysis — Level 1 Queries *(Upcoming)*
 - [ ] **Q1 (`COUNT`, `DISTINCT`):** Total unique startups and distinct cities across India.
@@ -105,6 +101,6 @@ The raw dataset from Kaggle contains **~3,044 rows** and **10 columns** with rea
 
 ## 🤝 6. Repository Workflow & Collaboration
 
-* **Repository Maintainer:** [@pavitra-prabhakar](https://github.com/pavitra-prabhakar)
-* **Lead Developer & Collaborator:** [@Himanshu-5680](https://github.com/Himanshu-5680)
-* **Workflow:** Managed via GitHub Issues, Kanban Project Board, Feature Branch Pull Requests, and Automated SQLFluff CI Actions.
+- **Repository Maintainer:** [@pavitra-prabhakar](https://github.com/pavitra-prabhakar) and [@VECTORNOMAD](https://github.com/vectornomadhp88)
+- **Lead Developer & Collaborator:** [@Himanshu-5680](https://github.com/Himanshu-5680)
+- **Workflow:** Managed via GitHub Issues, Kanban Project Board, Feature Branch Pull Requests, and Automated GitHub Actions (SQLFluff CI & Auto-Phase README Updater).
