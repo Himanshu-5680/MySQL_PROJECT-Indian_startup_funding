@@ -1,59 +1,96 @@
-SELECT * FROM raw_startup_funding
-WHERE startup_name IS NULL or deal_date IS NULL;
+SET SQL_SAFE_UPDATES = 0;
 
+-- Step 0: Creating Temporarily VARCHAR jisse  text comparison par error na aaye
+ALTER TABLE raw_startup_funding 
+MODIFY amount_usd VARCHAR(255),
+MODIFY deal_date VARCHAR(255);
+
+-- Task 3.1: NULL rows delete karein
 DELETE FROM raw_startup_funding
 WHERE startup_name IS NULL OR deal_date IS NULL;
 
-SELECT city FROM raw_startup_funding
-WHERE city IN('Gurgaun','Bangalore','Delhi','Gurgaon');
-UPDATE raw_startup_funding
-    SET city = 'Gurugram'
-        WHERE city IN ('Gurgaun%','Gurgaon');
-UPDATE raw_startup_funding
-    SET city = 'Benguluru'
-    WHERE city LIKE 'Bangalore%';
-UPDATE raw_startup_funding
-    SET city = 'New Delhi'
-    WHERE city LIKE 'Delhi';
+-- Task 3.2 (1): Cities ke naam standardize karein
+UPDATE raw_startup_funding SET city = 'Gurugram' WHERE city LIKE 'Gurga%';
+UPDATE raw_startup_funding SET city = 'Bengaluru' WHERE city LIKE 'Bangalore%' OR city LIKE 'Bengaluru%';
+UPDATE raw_startup_funding SET city = 'New Delhi' WHERE city LIKE 'Delhi';
 
-SELECT industry_vertical FROM raw_startup_funding;
-UPDATE industries SET industry_vertical = 'E-Commerce' WHERE industry_vertical LIKE  '%commerce%' ;
+-- Task 3.2 (2): Industry standardize karein
+UPDATE raw_startup_funding
+SET industry_vertical = 'E-Commerce'
+WHERE industry_vertical LIKE '%commerce%';
 
-SELECT amount_usd FROM raw_startup_funding
-WHERE amount_usd IN ('Undisclosed','unknown','N/A','Unknown')
-
+-- Task 3.2 (3): amount_usd clean karein
 UPDATE raw_startup_funding 
-    SET amount_usd = '0'
-    WHERE amount_usd IN ('Undisclosed','unknown','N/A','Unknown');
-
-SELECT amount_usd FROM raw_startup_funding
-WHERE amount_usd = 0;
-
-SELECT amount_usd FROM raw_startup_funding;
+SET amount_usd = NULL   
+WHERE amount_usd IN ('Undisclosed', 'unknown', 'N/A', 'Unknown');
 
 UPDATE raw_startup_funding
-SET amount_usd = REPLACE(REPLACE(amount_usd , ',',''),'+','')
+SET amount_usd = REPLACE(REPLACE(amount_usd, ',', ''), '+', '')
 WHERE amount_usd LIKE '%,%' OR amount_usd LIKE '%+%';
 
-SELECT amount_usd FROM raw_startup_funding;
-
--- changing date format from DD-MM-YYYY to YYYY-MM-DD.
-SELECT deal_date FROM raw_startup_funding;
 UPDATE raw_startup_funding
-SET deal_date = STR_TO_DATE(deal_date,'%d/%m/%Y');
+SET amount_usd = TRIM(REGEXP_REPLACE(amount_usd, '[^0-9.]', ''))
+WHERE amount_usd IS NOT NULL;
 
--- finding how much there's messy data.
-
-SELECT deal_date FROM raw_startup_funding
-WHERE deal_date LIKE '%.%' OR deal_date LIKE '%//%';
-
--- got an dirty date lets fix it.
 UPDATE raw_startup_funding
-SET deal_date = '12/05/2015'
-SET deal_date = '05/07/2018'
-WHERE deal_date = '05/072018' OR deal_date = '12/05.2015';
+SET amount_usd = NULL
+WHERE amount_usd = '' OR amount_usd = '.';
+
+-- Task 3.2 (3): deal_date clean karein
+UPDATE raw_startup_funding SET deal_date = '05/07/2018' WHERE deal_date = '05/072018';
+UPDATE raw_startup_funding SET deal_date = '12/05/2015' WHERE deal_date = '12/05.2015';
+UPDATE raw_startup_funding SET deal_date = '10/07/2015' WHERE deal_date = '\\xc2\\xa010/7/2015';
+UPDATE raw_startup_funding SET deal_date = '22/01/2015' WHERE deal_date = '22/01//2015';
+
+UPDATE raw_startup_funding
+SET deal_date = STR_TO_DATE(REPLACE(deal_date, '.', '/'), '%d/%m/%Y')
+WHERE deal_date LIKE '%.%';
 
 UPDATE raw_startup_funding 
-SET deal_date = STR_TO_DATE(deal_date,'%d/%m/%Y');
-ALTER TABLE raw_startup_funding MODIFY amount_usd DECIMAL(18,2),
+SET deal_date = STR_TO_DATE(deal_date, '%d/%m/%Y')
+WHERE deal_date LIKE '%/%/%';
+
+-- Finally: Data types change karein
+ALTER TABLE raw_startup_funding 
+MODIFY amount_usd DECIMAL(18,2),
 MODIFY deal_date DATE;
+
+
+
+-- Task 3.3 : Migrate to Relational Tables
+
+UPDATE raw_startup_funding
+SET industry_vertical ='Unknown' 
+WHERE industry_vertical IS NULL OR TRIM(industry_vertical)='';
+
+-- 1. Create list of Unique industries.
+INSERT IGNORE INTO industries (industry_vertical)
+SELECT DISTINCT TRIM(industry_vertical) FROM raw_startup_funding;
+
+-- 2. Har startup ka 1 unique record create and adding industry_id.
+INSERT INTO startups (startup_name, city, sub_vertical, industry_id)
+SELECT TRIM(r.startup_name),
+MAX(TRIM(r.city)),
+MAX(TRIM(r.sub_vertical)),
+MAX(i.industry_id)
+FROM raw_startup_funding AS r JOIN  industries AS i
+ON
+i.industry_vertical = TRIM(r.industry_vertical)
+GROUP BY TRIM(r.startup_name);
+
+-- 3. Adding all funding deals daalo aur startup_id.
+INSERT INTO funding_deals (startup_id, deal_date, investors_name, investment_type,amount_usd)
+SELECT 
+s.startup_id,
+r.deal_date,
+TRIM(r.investors_name),
+TRIM(r.investment_type),
+r.amount_usd
+FROM raw_startup_funding AS r JOIN startups AS s
+ON TRIM(r.startup_name)=s.startup_name; 
+
+
+SELECT COUNT(*) AS Row_data_Count FROM raw_startup_funding;
+SELECT COUNT(*) AS Funding_data_Count FROM funding_deals;
+
+SET SQL_SAFE_UPDATES = 1;
