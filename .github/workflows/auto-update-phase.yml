@@ -1,0 +1,62 @@
+name: Auto Update README on Issue Close
+
+on:
+  issues:
+    types: [closed]
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Update Phase Status in README
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          python3 - << 'PYEOF'
+          import os, re
+          from datetime import datetime, timezone, timedelta
+
+          title = os.environ.get("ISSUE_TITLE", "")
+          match = re.search(r"\[Phase\s*([456])\]", title, re.IGNORECASE)
+          if not match:
+              print("Not a Phase 4, 5, or 6 issue. Skipping.")
+              exit(0)
+
+          phase_num = match.group(1)
+          ist = timezone(timedelta(hours=5, minutes=30))
+          today = datetime.now(ist).strftime("%b %d, %Y")
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              content = f.read()
+
+          pattern = rf"(### )⏳( Phase {phase_num}:.*?)\*\(Upcoming\)\*(.*?)(?=\n### |\n---|\Z)"
+          def replacer(m):
+              header = f"{m.group(1)}✅{m.group(2)}*(Completed — {today})*"
+              body = m.group(3).replace("- [ ]", "- [x]")
+              return header + body
+
+          new_content = re.sub(pattern, replacer, content, flags=re.DOTALL)
+
+          if phase_num == "6":
+              new_content = re.sub(
+                  r"Project_Status-[^?]+",
+                  "Project_Status-Completed_🚀-brightgreen",
+                  new_content
+              )
+
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(new_content)
+          PYEOF
+
+      - name: Commit and Push changes
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --quiet && git diff --staged --quiet || (git commit -m "docs: auto-complete Phase via issue #${{ github.event.issue.number }}" && git push)
