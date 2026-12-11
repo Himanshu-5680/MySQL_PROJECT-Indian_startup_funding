@@ -79,14 +79,14 @@ The raw dataset from Kaggle contains **~3,044 rows** and **10 columns** with rea
 - [x] **Task 3.2b (String Functions & Type Casting):** Converted `'Undisclosed'` to `NULL`, stripped commas using `REPLACE(amount_usd, ',', '')`, and altered `amount_usd` to `DECIMAL(18,2)` and `deal_date` to `DATE`.
 - [x] **Task 3.3 (`INSERT INTO ... SELECT`):** Migrated cleaned staging data into `Industries`, `Startups`, and `Funding_Deals`.
 
-### ⏳ Phase 4: Exploratory Data Analysis — Level 1 Queries *(Upcoming)*
-- [ ] **Q1 (`COUNT`, `DISTINCT`):** Total unique startups and distinct cities across India.
-- [ ] **Q2 (`ORDER BY`, `LIMIT`):** Top 10 largest single funding deals in Indian startup history.
-- [ ] **Q3 (`LIKE` Patterns):** Startups operating in `'Artificial Intelligence'`, `'Machine Learning'`, or `'Data'` sub-verticals.
-- [ ] **Q4 (`BETWEEN` & `IN`):** Seed/Angel deals between $1M and $5M USD.
-- [ ] **Q5 (`GROUP BY`):** Top 10 startup hub cities by registered startup count.
-- [ ] **Q6 (`SUM`, `AVG`, `MAX`):** Total deals, total capital raised, and average ticket size per `investment_type`.
-- [ ] **Q7 (`HAVING`):** Active investors with 10+ disclosed funding deals.
+### ✅ Phase 4: Exploratory Data Analysis — Level 1 Queries *(Completed — Dec 11, 2026)*
+- [x] **Q1 (`COUNT`, `DISTINCT`):** Total unique startups and distinct cities across India.
+- [x] **Q2 (`ORDER BY`, `LIMIT`):** Top 10 largest single funding deals in Indian startup history.
+- [x] **Q3 (`LIKE` Patterns):** Startups operating in `'Artificial Intelligence'`, `'Machine Learning'`, or `'Data'` sub-verticals.
+- [x] **Q4 (`BETWEEN` & `IN`):** Seed/Angel deals between $1M and $5M USD.
+- [x] **Q5 (`GROUP BY`):** Top 10 startup hub cities by registered startup count.
+- [x] **Q6 (`SUM`, `AVG`, `MAX`):** Total deals, total capital raised, and average ticket size per `investment_type`.
+- [x] **Q7 (`HAVING`):** Active investors with 10+ disclosed funding deals.
 
 ### ⏳ Phase 5: Advanced SQL Exam — Level 2 Queries *(Upcoming)*
 - [ ] **Q8 & Q9 (Date/Time Functions):** Year-on-Year (`YEAR`) funding growth and peak deal-signing months (`MONTH`).
