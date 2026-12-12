@@ -88,11 +88,11 @@ The raw dataset from Kaggle contains **~3,044 rows** and **10 columns** with rea
 - [x] **Q6 (`SUM`, `AVG`, `MAX`):** Total deals, total capital raised, and average ticket size per `investment_type`.
 - [x] **Q7 (`HAVING`):** Active investors with 10+ disclosed funding deals.
 
-### ⏳ Phase 5: Advanced SQL Exam — Level 2 Queries *(Upcoming)*
-- [ ] **Q8 & Q9 (Date/Time Functions):** Year-on-Year (`YEAR`) funding growth and peak deal-signing months (`MONTH`).
-- [ ] **Q10 & Q11 (Multi-Table Joins):** Joining `Startups`, `Industries`, and `Funding_Deals` to find top-funded sectors in Bengaluru.
-- [ ] **Q12, Q13 & Q14 (Subqueries):** Scalar subqueries (`> AVG(amount_usd)`), `IN` subqueries (billion-dollar industries), and correlated subqueries (highest-funded startup per city).
-- [ ] **Q15 (Master Executive Report):** 3-table join summarizing multi-round startups.
+### ✅ Phase 5: Advanced SQL Exam — Level 2 Queries *(Completed — Dec 12, 2026)*
+- [x] **Q8 & Q9 (Date/Time Functions):** Year-on-Year (`YEAR`) funding growth and peak deal-signing months (`MONTH`).
+- [x] **Q10 & Q11 (Multi-Table Joins):** Joining `Startups`, `Industries`, and `Funding_Deals` to find top-funded sectors in Bengaluru.
+- [x] **Q12, Q13 & Q14 (Subqueries):** Scalar subqueries (`> AVG(amount_usd)`), `IN` subqueries (billion-dollar industries), and correlated subqueries (highest-funded startup per city).
+- [x] **Q15 (Master Executive Report):** 3-table join summarizing multi-round startups.
 
 ### ⏳ Phase 6: Final Documentation & Insights *(Upcoming)*
 - [ ] Add query output screenshots and executive business takeaways.
